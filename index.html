@@ -94,9 +94,9 @@ b{font-weight:800}button,select{font:inherit;color:inherit}button{cursor:pointer
 
 <style>
 #make{background:var(--sky)}
-.kd{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 20px;align-items:center;padding:14px 0;border-top:2px solid var(--ink)}.kd h3{font-size:21px}.kd h3 b{display:block;font-size:44px;font-weight:900;line-height:1}
+.kd{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 20px;align-items:center;padding:14px 0;border-top:2px solid var(--ink)}.kd h3{font-size:21px;text-align:center;text-wrap:balance}
 .ts{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.tl{background:var(--c);color:#fff;text-align:center;font-size:15.500px;font-weight:800;line-height:1.3;min-height:68px;padding:8px 3px;display:grid;place-content:center;gap:2px;border-radius:8px;transition:background .15s}.tl:hover{background:var(--gold);color:#141a30}.tl small{display:block;font-size:14px;font-weight:400}
-@media(max-width:1150px){.kd{grid-template-columns:minmax(0,1fr)}.kd h3{display:flex;align-items:baseline;gap:10px;flex-direction:row-reverse;justify-content:flex-end;margin-bottom:10px}.kd h3 b{font-size:34px}.ts{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
+@media(max-width:1150px){.kd{grid-template-columns:minmax(0,1fr)}.kd h3{margin-bottom:10px}.ts{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
 </style>
 <section class="band" id="make" data-s><h2>배운 것은 손에 잡히는 결과로 남습니다</h2><p class="lead">단원이 끝나면 학생은 글을 쓰고, 영상을 만들고, 몸으로 해내 보입니다. 43개 단원의 결과물을 한자리에 모았습니다. 이름을 누르면 그 단원이 열립니다.</p>
 <div class="kg" style="margin-bottom:22px"><span style="--c:var(--g1)">1학년</span><span style="--c:var(--g2)">2학년</span><span style="--c:var(--g3)">3학년</span></div><div id="kinds"></div><p class="fine">한 단원에서 여러 결과물을 만들기도 합니다. 여기서는 대표하는 방식 하나로 나누었습니다.</p></section>
@@ -308,7 +308,7 @@ function track(){const rows=ORD[L].filter(k=>U.some(u=>tg(u,L).includes(k))),non
 tabs($('lens'),Object.entries(LENS),L,k=>{L=k;track()});tabs($('mg'),gt,1,k=>$('track').dataset.g=k);track();
 
 /* ---------- 만드는 것 ---------- */
-$('kinds').innerHTML=D.K.map(([k,t])=>{const a=U.filter(u=>u.k===k);return `<div class="kd"><h3><b>${a.length}</b>${t}</h3><div class="ts">${a.map(u=>`<button class="tl" style="${c(u.g)}" ${goto('unit',id(u))}><span>${esc(u.s)}<small>${esc(u.sub)}</small></span></button>`).join('')}</div></div>`}).join('');
+$('kinds').innerHTML=D.K.map(([k,t])=>{const a=U.filter(u=>u.k===k);return `<div class="kd"><h3>${t}</h3><div class="ts">${a.map(u=>`<button class="tl" style="${c(u.g)}" ${goto('unit',id(u))}><span>${esc(u.s)}<small>${esc(u.sub)}</small></span></button>`).join('')}</div></div>`}).join('');
 
 /* ---------- 학년을 잇는 길 ---------- */
 const FEAT=[['수학','key','논리','수학: 논리'],['언어와 문학','key','의사소통','국어: 의사소통'],['과학','ctx','과학과 기술의 혁신','과학: 기술의 혁신'],['디자인','key','개발','정보·가정·기술: 개발'],['예술','atl','창의적 사고','미술: 창의적 사고'],['개인과 사회','atl','비판적 사고','사회·역사·도덕: 비판적 사고']];
