@@ -129,13 +129,13 @@ button.vr{text-align:center}button.vr>span:first-child{text-align:start;text-dec
 
 <style>
 .sw{display:none}@media(max-width:1150px){.sw{display:inline}}
-.pw{margin-top:26px;border-bottom:1px solid var(--line)}.pw>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 20px;border-top:1px solid var(--line);padding:10px 0}.pw h3{font-size:18px;padding-top:15px;grid-row:1}.pw .pb{grid-column:2}
+.pw{margin-top:26px;border-bottom:1px solid var(--line)}.pw>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 20px;border-top:1px solid var(--line);padding:10px 0}.pw h3{font-size:18px;grid-row:1/span var(--n);align-self:center;text-align:center}.pw .pb{grid-column:2}
 .pb{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:0 20px;align-items:center;width:100%;min-height:60px;padding:6px 0}.pb:hover .nm{text-decoration-color:currentColor}.pb .nm{font-size:20px;font-weight:800;line-height:1.3;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px}.pb small{display:block;font-size:16px;font-weight:400;color:var(--soft)}
 .pb .bx{display:flex;align-items:center;gap:0;height:38px}.pb i{height:100%;background:var(--c);font-style:normal;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff}.pb em{font-style:normal;font-weight:900;font-size:24px;margin-inline-start:12px}
 .kg{display:flex;gap:18px;margin-top:22px;font-weight:600}.kg span::before{content:"";display:inline-block;width:14px;height:14px;background:var(--c);margin-inline-end:7px;vertical-align:-1px}
 .all{margin-top:clamp(56px,7vw,96px)}#net{display:block;min-width:1120px;width:100%}#net .st{fill:none;stroke-width:3.4;opacity:.42}#net .st.dim{opacity:.07}#net .st.hit{opacity:.95}#net g{cursor:pointer}#net rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.3}#net g.z{cursor:default}#net g.z rect{stroke:var(--soft);stroke-dasharray:4 3}#net text{fill:var(--ink);font-size:16px;font-weight:600;dominant-baseline:central;pointer-events:none}#net g.z text{fill:var(--soft)}#net g.gr rect{stroke:none}#net g.gr text{fill:#fff;font-weight:800}#net g.on rect{fill:#f5b91f;stroke:#141a30}#net g.on text{fill:#141a30}#net g.dim{opacity:.3}
 #netl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}#netl .u{border:1.500px solid var(--line)}
-@media(max-width:760px){.pw>div{grid-template-columns:minmax(0,1fr)}.pw .pb{grid-column:1}.pw h3{padding-top:6px;color:var(--soft);font-size:17px}}@media(max-width:600px){.pb{grid-template-columns:minmax(0,1fr);padding:10px 0}.pb .bx{height:32px;margin-top:4px}}
+@media(max-width:760px){.pw>div{grid-template-columns:minmax(0,1fr)}.pw .pb{grid-column:1}.pw h3{grid-row:auto;text-align:start;padding-top:6px;color:var(--soft);font-size:17px}}@media(max-width:600px){.pb{grid-template-columns:minmax(0,1fr);padding:10px 0}.pb .bx{height:32px;margin-top:4px}}
 </style>
 <section class="band" id="power" data-s><h2>어느 교과에서나 쓰는 학습 접근 방법을 익힙니다</h2><p class="lead">학습 접근 방법(ATL)은 교과 지식을 배우면서 함께 연습하는 열 가지 기능입니다. 막대는 그 기능을 대표로 고른 단원 수입니다. 이름을 누르면 어떤 연습을 하는지 볼 수 있습니다.</p>
 <div class="kg"><span style="--c:var(--g1)">1학년</span><span style="--c:var(--g2)">2학년</span><span style="--c:var(--g3)">3학년</span></div><div class="pw" id="pw"></div>
@@ -353,7 +353,7 @@ function dPair(x,y){const u=at(...x.split('-')),v=at(...y.split('-')),p=pairs(u.
 
 /* ---------- 학습 접근 방법 ---------- */
 const cnt=(k,g)=>of(g).filter(u=>u.atl.includes(k)).length,MX=Math.max(...ATL.map(k=>U.filter(u=>u.atl.includes(k)).length));
-$('pw').innerHTML=CAT.map(([t,ks])=>`<div><h3>${t}</h3>${ks.map(k=>{const n=G.map(g=>cnt(k,g)),s=n[0]+n[1]+n[2];return `<button class="pb" ${goto('pow',k)}><span class="nm">${an(k)}<small>${GL[k]}</small></span><span class="bx">${n.map((x,i)=>x?`<i style="${c(i+1)};width:${x/MX*82}%">${x}</i>`:'').join('')}<em>${s}</em></span></button>`}).join('')}</div>`).join('');
+$('pw').innerHTML=CAT.map(([t,ks])=>`<div style="--n:${ks.length}"><h3>${t}</h3>${ks.map(k=>{const n=G.map(g=>cnt(k,g)),s=n[0]+n[1]+n[2];return `<button class="pb" ${goto('pow',k)}><span class="nm">${an(k)}<small>${GL[k]}</small></span><span class="bx">${n.map((x,i)=>x?`<i style="${c(i+1)};width:${x/MX*82}%">${x}</i>`:'').join('')}<em>${s}</em></span></button>`}).join('')}</div>`).join('');
 function dPow(k){const a=U.filter(u=>u.atl.includes(k)),d=D.I[k];return{c:'var(--nv)',t:'학습 접근 방법',h:`<h2>${an(k)}</h2><p class="k">${GL[k]}</p>${d.length?`<h3>이런 연습을 합니다</h3><ul>${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${a.length?`<h3>이 기능을 대표로 기르는 단원 ${a.length}개</h3><div class="ls">${a.map(u=>`<button ${goto('unit',id(u))} style="${c(u.g)}"><b>${u.g}학년 ${esc(u.sub)}</b>${esc(one(u))}<small>${esc(u.wa[k])}</small></button>`).join('')}</div>`:'<p>이번 학기 자료에는 이 기능을 대표로 고른 단원이 없습니다. 단원마다 대표하는 기능을 한두 가지만 적은 자료여서, 가르치지 않았다는 뜻은 아닙니다.</p>'}`}}
 
 /* ---------- 한 장으로 보기 ---------- */
